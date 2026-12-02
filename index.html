@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What happened in Greenfield? — Interactive ESL Newsroom & Council</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f6f4;
+      color: #1e293b;
+    }
+    .font-editorial {
+      font-family: 'Newsreader', serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .animate-pulse-ring {
+      animation: pulse-ring 1.8s infinite ease-in-out;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Editorial Masthead -->
+  <header class="bg-slate-900 text-white border-b-4 border-emerald-500 sticky top-0 z-30 shadow-md no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-emerald-600 text-white font-editorial font-bold text-xl px-3 py-1 rounded-lg tracking-tight shadow-inner">
+          GC
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs uppercase tracking-widest text-emerald-400 font-semibold">Greenfield Chronicle &amp; Town Hall</span>
+            <span class="hidden sm:inline-block text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700">ESL Interactive Worksheet</span>
+          </div>
+          <h1 class="font-editorial text-xl sm:text-2xl font-bold leading-tight text-white">What happened in Greenfield?</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openVocabDrawer()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+          <span>Environment.pdf</span>
+        </button>
+        <button onclick="openSummaryModal()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          <span>Lesson Summary</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stage Navigation Tabs -->
+    <nav class="bg-slate-800/90 border-t border-slate-700/80">
+      <div class="max-w-6xl mx-auto px-4 flex overflow-x-auto gap-1 py-1.5">
+        <button id="tab-btn-1" onclick="switchStage(1)" class="stage-tab flex-1 min-w-[180px] flex items-center justify-between px-4 py-2.5 rounded-xl text-left transition bg-emerald-600 text-white shadow">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider opacity-85 font-semibold">1. Lead-in · 6–7 min</div>
+            <div class="text-sm font-bold truncate">What happened in Greenfield?</div>
+          </div>
+          <span id="badge-stage-1" class="ml-2 w-2.5 h-2.5 rounded-full bg-white/40"></span>
+        </button>
+
+        <button id="tab-btn-2" onclick="switchStage(2)" class="stage-tab flex-1 min-w-[180px] flex items-center justify-between px-4 py-2.5 rounded-xl text-left transition text-slate-300 hover:bg-slate-700/60">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider opacity-75 font-semibold">2. Semi-controlled · 10–12 min</div>
+            <div class="text-sm font-bold truncate">Record a 30-second news update</div>
+          </div>
+          <span id="badge-stage-2" class="ml-2 w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+        </button>
+
+        <button id="tab-btn-3" onclick="switchStage(3)" class="stage-tab flex-1 min-w-[180px] flex items-center justify-between px-4 py-2.5 rounded-xl text-left transition text-slate-300 hover:bg-slate-700/60">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider opacity-75 font-semibold">3. Freer · 14–16 min</div>
+            <div class="text-sm font-bold truncate">The budget just changed</div>
+          </div>
+          <span id="badge-stage-3" class="ml-2 w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast Notification Box (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 max-w-sm">
+      <span id="toast-icon" class="text-emerald-400 text-lg">✓</span>
+      <p id="toast-message" class="text-sm font-medium"></p>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 1: LEAD-IN                                                      -->
+    <!-- ===================================================================== -->
+    <section id="stage-1" class="space-y-6">
+      <!-- Role Banner -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wide">
+            <span>📰 Newsroom Desk · Stage 1 (6–7 min)</span>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900">What happened in Greenfield?</h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            <strong>Student instructions:</strong> You work for a local news website. Three photos have arrived, but they have no captions. Select a photo below to investigate and write a caption.
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 shrink-0 max-w-xs">
+          <p class="font-semibold text-slate-800 mb-1">Checklist for Stage 1:</p>
+          <ul class="space-y-1 list-disc list-inside">
+            <li>Choose Photo A, B, or C</li>
+            <li>Deduce what happened</li>
+            <li>Ask an eyewitness 2 questions</li>
+            <li>Write &amp; refine a 1-sentence caption</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Photo Selector Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Photo A -->
+        <div id="photo-card-A" onclick="selectPhoto('A')" class="photo-card cursor-pointer bg-white rounded-2xl overflow-hidden border-2 border-emerald-600 ring-4 ring-emerald-500/15 shadow-sm transition hover:shadow-md flex flex-col">
+          <div class="relative h-48 bg-gradient-to-b from-sky-200 via-emerald-100 to-cyan-600 overflow-hidden">
+            <!-- Custom Illustrated Scene: Clear river with No Swimming sign -->
+            <svg viewBox="0 0 400 220" class="w-full h-full object-cover">
+              <!-- Sky & Hills -->
+              <rect width="400" height="220" fill="#bae6fd"/>
+              <path d="M0,110 Q90,55 190,95 T400,85 L400,220 L0,220 Z" fill="#4d7c0f" opacity="0.75"/>
+              <path d="M120,115 Q240,65 400,105 L400,220 L120,220 Z" fill="#3f6212"/>
+              <!-- Clear River -->
+              <path d="M135,115 C165,140 120,175 95,220 L400,220 L400,115 Z" fill="#0ea5e9" opacity="0.85"/>
+              <path d="M150,125 C175,145 140,175 125,220 L380,220 L360,125 Z" fill="#38bdf8" opacity="0.65"/>
+              <!-- Clear Water Stones & Ripples -->
+              <ellipse cx="260" cy="185" rx="18" ry="8" fill="#0369a1" opacity="0.4"/>
+              <ellipse cx="310" cy="165" rx="14" ry="6" fill="#0369a1" opacity="0.35"/>
+              <ellipse cx="215" cy="200" rx="22" ry="9" fill="#0369a1" opacity="0.4"/>
+              <path d="M210,145 Q235,140 260,145" stroke="#e0f2fe" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M250,175 Q280,170 310,175" stroke="#e0f2fe" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <!-- Riverbank -->
+              <path d="M0,105 Q145,115 135,220 L0,220 Z" fill="#65a30d"/>
+              <!-- Warning Sign Post -->
+              <rect x="76" y="105" width="6" height="115" fill="#64748b"/>
+              <!-- Yellow Diamond Sign -->
+              <g transform="translate(79, 82)">
+                <rect x="-34" y="-34" width="68" height="68" rx="6" transform="rotate(45)" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
+                <!-- Swimmer + Red Prohibition Circle -->
+                <circle cx="8" cy="-8" r="5" fill="#1e293b"/>
+                <path d="M-14,4 Q-7,0 0,4 T14,4" stroke="#1e293b" stroke-width="3" fill="none"/>
+                <path d="M-14,11 Q-7,7 0,11 T14,11" stroke="#1e293b" stroke-width="3" fill="none"/>
+                <path d="M-10,-2 L4,-6 L10,1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <circle cx="0" cy="0" r="24" fill="none" stroke="#dc2626" stroke-width="4.5"/>
+                <line x1="-17" y1="-17" x2="17" y2="17" stroke="#dc2626" stroke-width="4.5"/>
+              </g>
+            </svg>
+            <span class="absolute top-3 left-3 bg-white/95 text-slate-900 font-extrabold px-3 py-1 rounded-lg shadow text-sm">Photo A</span>
+            <span class="photo-selected-badge absolute top-3 right-3 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">Selected</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base mb-1">Riverside Warning</h3>
+              <p class="text-sm text-slate-600">A river with a warning sign. The water looks clear.</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-100 text-xs font-semibold text-emerald-700">Click to investigate Photo A →</div>
+          </div>
+        </div>
+
+        <!-- Photo B -->
+        <div id="photo-card-B" onclick="selectPhoto('B')" class="photo-card cursor-pointer bg-white rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm transition hover:shadow-md flex flex-col">
+          <div class="relative h-48 bg-slate-200 overflow-hidden grid grid-rows-2 gap-0.5">
+            <!-- Top half: 8:00 a.m. heavy traffic -->
+            <div class="relative bg-gradient-to-r from-emerald-800 via-slate-600 to-emerald-800 overflow-hidden">
+              <svg viewBox="0 0 400 110" class="w-full h-full object-cover">
+                <rect width="400" height="110" fill="#365314"/>
+                <!-- Road -->
+                <polygon points="140,20 260,20 360,110 40,110" fill="#475569"/>
+                <line x1="200" y1="20" x2="200" y2="110" stroke="#f8fafc" stroke-width="2" stroke-dasharray="6,6"/>
+                <!-- Queue of cars -->
+                <rect x="175" y="24" width="20" height="12" rx="3" fill="#ef4444"/>
+                <rect x="170" y="38" width="24" height="14" rx="3" fill="#e2e8f0"/>
+                <rect x="163" y="54" width="30" height="17" rx="4" fill="#3b82f6"/>
+                <rect x="152" y="73" width="38" height="22" rx="5" fill="#f8fafc"/>
+                <rect x="138" y="92" width="48" height="24" rx="5" fill="#64748b"/>
+                <!-- Brake lights -->
+                <circle cx="145" cy="102" r="3" fill="#ef4444"/>
+                <circle cx="179" cy="102" r="3" fill="#ef4444"/>
+                <circle cx="158" cy="82" r="2.5" fill="#ef4444"/>
+                <circle cx="184" cy="82" r="2.5" fill="#ef4444"/>
+              </svg>
+              <span class="absolute top-2 right-2 bg-white text-slate-900 font-bold text-xs px-2 py-0.5 rounded shadow">8:00 a.m.</span>
+            </div>
+            <!-- Bottom half: 10:00 a.m. empty road -->
+            <div class="relative bg-gradient-to-r from-emerald-700 via-slate-500 to-emerald-700 overflow-hidden">
+              <svg viewBox="0 0 400 110" class="w-full h-full object-cover">
+                <rect width="400" height="110" fill="#3f6212"/>
+                <!-- Open Road -->
+                <polygon points="140,15 260,15 360,110 40,110" fill="#475569"/>
+                <line x1="200" y1="15" x2="200" y2="110" stroke="#f8fafc" stroke-width="2.5" stroke-dasharray="8,8"/>
+                <!-- Single distant car -->
+                <rect x="215" y="32" width="18" height="11" rx="3" fill="#1e293b"/>
+              </svg>
+              <span class="absolute top-2 right-2 bg-white text-slate-900 font-bold text-xs px-2 py-0.5 rounded shadow">10:00 a.m.</span>
+            </div>
+            <span class="absolute top-3 left-3 bg-white/95 text-slate-900 font-extrabold px-3 py-1 rounded-lg shadow text-sm">Photo B</span>
+            <span class="photo-selected-badge hidden absolute bottom-3 left-3 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">Selected</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base mb-1">Two Hours Apart</h3>
+              <p class="text-sm text-slate-600">A road with a long line of cars at 8 a.m. and almost no traffic at 10 a.m.</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-100 text-xs font-semibold text-slate-500">Click to investigate Photo B →</div>
+          </div>
+        </div>
+
+        <!-- Photo C -->
+        <div id="photo-card-C" onclick="selectPhoto('C')" class="photo-card cursor-pointer bg-white rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm transition hover:shadow-md flex flex-col">
+          <div class="relative h-48 bg-sky-100 overflow-hidden">
+            <svg viewBox="0 0 400 220" class="w-full h-full object-cover">
+              <rect width="400" height="220" fill="#bae6fd"/>
+              <!-- Distant forest -->
+              <path d="M0,95 Q110,75 230,90 T400,80 L400,115 L0,115 Z" fill="#166534"/>
+              <!-- Cleared earthy field -->
+              <rect x="0" y="105" width="400" height="115" fill="#78553a"/>
+              <!-- New asphalt road on right -->
+              <polygon points="295,105 320,105 400,175 400,220 345,220" fill="#334155"/>
+              <line x1="308" y1="105" x2="378" y2="220" stroke="#f8fafc" stroke-width="2" stroke-dasharray="7,7"/>
+              <!-- Tree stumps -->
+              <g fill="#d6b48c" stroke="#5c4028" stroke-width="2">
+                <ellipse cx="95" cy="185" rx="26" ry="10"/>
+                <path d="M69,185 L66,208 L124,208 L121,185 Z" fill="#6b4c35"/>
+                <ellipse cx="195" cy="160" rx="20" ry="8"/>
+                <path d="M175,160 L173,178 L217,178 L215,160 Z" fill="#6b4c35"/>
+                <ellipse cx="255" cy="182" rx="22" ry="8"/>
+                <path d="M233,182 L231,202 L279,202 L277,182 Z" fill="#6b4c35"/>
+                <ellipse cx="60" cy="145" rx="16" ry="6"/>
+                <path d="M44,145 L42,160 L78,160 L76,145 Z" fill="#6b4c35"/>
+                <ellipse cx="145" cy="130" rx="14" ry="5"/>
+                <path d="M131,130 L130,142 L160,142 L159,130 Z" fill="#6b4c35"/>
+              </g>
+            </svg>
+            <span class="absolute top-3 left-3 bg-white/95 text-slate-900 font-extrabold px-3 py-1 rounded-lg shadow text-sm">Photo C</span>
+            <span class="photo-selected-badge hidden absolute top-3 right-3 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">Selected</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base mb-1">Cleared Ground</h3>
+              <p class="text-sm text-slate-600">A field full of tree stumps beside a new road.</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-100 text-xs font-semibold text-slate-500">Click to investigate Photo C →</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Photo Investigation Workspace -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Active Investigation</span>
+            <h3 id="active-photo-title" class="text-xl font-bold text-slate-900">Photo A: A river with a warning sign. The water looks clear.</h3>
+          </div>
+          <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full font-medium">Tip: Switch photos above anytime; your notes are saved automatically</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Step 1A: Hypothesis & Eyewitness Questions -->
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                1. What do you think happened? What makes you think so?
+              </label>
+              <textarea id="s1-hypothesis" oninput="saveStage1Data()" rows="3" placeholder="I think... because in the photo I can see..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"></textarea>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-sm font-bold text-slate-800">
+                  2. Ask an eyewitness two questions before you write a caption:
+                </label>
+              </div>
+              <input id="s1-q1" oninput="saveStage1Data()" type="text" placeholder="Question 1 (e.g., When did the sign appear?)" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+              <input id="s1-q2" oninput="saveStage1Data()" type="text" placeholder="Question 2 (e.g., Did anyone notice a smell or dead fish?)" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+                <button onclick="revealEyewitnessClue()" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                  <span>🎙️ Interview Local Eyewitness</span>
+                </button>
+                <span class="text-xs text-slate-500">Optional clue from a Greenfield resident</span>
+              </div>
+
+              <div id="eyewitness-clue-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 space-y-1">
+                <div class="font-bold text-amber-900">Eyewitness Statement:</div>
+                <p id="eyewitness-clue-text"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 1B: Draft Caption + Environment.pdf Precision Upgrade -->
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                3. Write a one-sentence caption:
+              </label>
+              <textarea id="s1-draft-caption" oninput="saveStage1Data()" rows="2" placeholder="Write a clear, factual one-sentence news caption..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+            </div>
+
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-emerald-950">4. Open <code class="bg-white px-1.5 py-0.5 rounded border border-emerald-200 text-emerald-800">Environment.pdf</code> &amp; make your caption more precise:</span>
+                <button onclick="openVocabDrawer()" class="text-xs font-semibold text-emerald-700 underline hover:text-emerald-900 shrink-0">Open Full Glossary</button>
+              </div>
+              <p class="text-xs text-emerald-900">Click a precise environmental term below to insert it into your refined caption:</p>
+              <div id="photo-vocab-chips" class="flex flex-wrap gap-1.5">
+                <!-- Populated dynamically per photo -->
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1">Refined One-Sentence Caption:</label>
+                <textarea id="s1-refined-caption" oninput="saveStage1Data()" rows="2" placeholder="Rewrite your one-sentence caption using a precise term from Environment.pdf..." class="w-full rounded-xl border border-emerald-300 bg-white px-3.5 py-2 text-sm focus:ring-2 focus:ring-emerald-600 outline-none"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 2: SEMI-CONTROLLED · RECORD A 30-SECOND NEWS UPDATE             -->
+    <!-- ===================================================================== -->
+    <section id="stage-2" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wide">
+            <span>🎙️ Broadcast Studio · Stage 2 (10–12 min)</span>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900">Record a 30-second news update</h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            <strong>Student instructions:</strong> You now have three short reports. <strong>Pick two.</strong> For each one, record a 30-second news update. Use the facts on the card, include <strong>at least two phrases</strong> from the language box and add <strong>one practical action</strong> of your own.
+          </p>
+        </div>
+        <div class="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-center shrink-0">
+          <div class="text-xs font-semibold text-blue-800 uppercase">Selected Reports</div>
+          <div id="selected-reports-count" class="text-2xl font-extrabold text-blue-950">2 / 2</div>
+        </div>
+      </div>
+
+      <!-- 3 News Cards Selector (Pick 2) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Report A -->
+        <div id="news-select-A" onclick="toggleNewsReport('A')" class="cursor-pointer bg-white rounded-2xl p-4 border-2 border-blue-600 ring-4 ring-blue-500/10 shadow-sm transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">News Card A</span>
+            <span id="news-check-A" class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">✓</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">A. The school run</h3>
+          <p class="text-xs text-slate-600 mb-3 leading-relaxed">Cars queue outside the school every morning. In one neighbourhood, the first bus arrives too late for school.</p>
+          <div class="text-[11px] font-semibold text-slate-500 mb-1">Language box:</div>
+          <div class="flex flex-wrap gap-1">
+            <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">produce emissions</span>
+            <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">rely on fossil fuels</span>
+            <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">make more use of public transport</span>
+          </div>
+        </div>
+
+        <!-- Report B -->
+        <div id="news-select-B" onclick="toggleNewsReport('B')" class="cursor-pointer bg-white rounded-2xl p-4 border-2 border-blue-600 ring-4 ring-blue-500/10 shadow-sm transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">News Card B</span>
+            <span id="news-check-B" class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">✓</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">B. The missing woodland</h3>
+          <p class="text-xs text-slate-600 mb-3 leading-relaxed">A developer has cleared part of a woodland. The remaining trees are on land the council is considering adding to the green belt.</p>
+          <div class="text-[11px] font-semibold text-slate-500 mb-1">Language box:</div>
+          <div class="flex flex-wrap gap-1">
+            <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">deforestation</span>
+            <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">damage the local ecosystem</span>
+            <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">protect the green belt</span>
+          </div>
+        </div>
+
+        <!-- Report C -->
+        <div id="news-select-C" onclick="toggleNewsReport('C')" class="cursor-pointer bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-slate-300 shadow-sm transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">News Card C</span>
+            <span id="news-check-C" class="w-6 h-6 rounded-full border-2 border-slate-300 text-transparent flex items-center justify-center text-xs font-bold">✓</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">C. The canteen’s packaging</h3>
+          <p class="text-xs text-slate-600 mb-3 leading-relaxed">The school throws away 300 plastic food containers a week. The nearest recycling centre only accepts certain kinds of plastic.</p>
+          <div class="text-[11px] font-semibold text-slate-500 mb-1">Language box:</div>
+          <div class="flex flex-wrap gap-1">
+            <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">plastic pollution</span>
+            <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">recycle waste</span>
+            <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">biodegradable packaging</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Active Report Script Builders & 30s Recorders -->
+      <div id="active-reports-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Dynamically rendered for the 2 chosen reports -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 3: FREER · THE BUDGET JUST CHANGED                              -->
+    <!-- ===================================================================== -->
+    <section id="stage-3" class="hidden space-y-6">
+      <!-- Role Banner -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-bold uppercase tracking-wide mb-2">
+          <span>🏛️ Greenfield Town Council · Stage 3 (14–16 min)</span>
+        </div>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mb-1">The budget just changed</h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          <strong>Student instructions:</strong> You’re the mayor of Greenfield. You have <strong>100 points</strong> to spend on environmental projects this year. Choose the projects you think will make the biggest difference. You may suggest your own project and agree on its cost with a council member.
+        </p>
+      </div>
+
+      <!-- Sticky/Prominent Live Budget Bar -->
+      <div id="budget-bar-card" class="bg-slate-900 text-white rounded-2xl p-5 shadow-md border border-slate-800 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Greenfield Annual Environmental Budget</div>
+            <div class="flex items-baseline gap-3 mt-0.5">
+              <span id="budget-spent-display" class="text-3xl font-extrabold text-white">0</span>
+              <span class="text-slate-400 text-sm">/ <strong id="budget-max-display" class="text-emerald-400 text-lg">100</strong> points allocated</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="budget-remaining-pill" class="px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm font-bold">
+              100 points remaining
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Meter -->
+        <div class="w-full h-3.5 bg-slate-800 rounded-full overflow-hidden p-0.5">
+          <div id="budget-progress-fill" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div id="budget-warning-banner" class="hidden bg-red-500/20 border border-red-400 text-red-200 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2">
+          <span>⚠️ Over budget! You must postpone or adjust a project to stay within your limit.</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Project Selection Table (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="font-bold text-slate-900 text-lg">1. Select Environmental Projects</h3>
+              <span class="text-xs text-slate-500 font-medium">Click to fund / un-fund</span>
+            </div>
+
+            <div id="projects-list" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Custom Mayor Project -->
+            <div class="mt-4 pt-4 border-t border-slate-200 bg-slate-50 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input id="custom-project-check" type="checkbox" onchange="recalculateBudget()" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500" />
+                  <span class="font-bold text-sm text-slate-900">Suggest your own project (agree on cost with a council member)</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="custom-project-name" oninput="recalculateBudget()" type="text" placeholder="e.g., Build safe cycle lanes to school" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+                <div class="relative">
+                  <input id="custom-project-cost" oninput="recalculateBudget()" type="number" min="0" max="100" value="20" class="w-full rounded-xl border border-slate-300 bg-white pl-3 pr-14 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <span class="absolute right-3 top-2 text-xs font-semibold text-slate-400">pts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Council Discussion Prompts -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+            <h3 class="font-bold text-slate-900 text-lg">2. Council Debate Notes</h3>
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">
+                Make a plan: <span class="font-normal text-slate-600">Tell a council member what you’ll fund, who will benefit and why those projects are urgent.</span>
+              </label>
+              <textarea id="s3-plan-notes" rows="2" placeholder="We are going to fund... This will benefit... because..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">
+                Respond to an objection: <span class="font-normal text-slate-600">A resident disagrees with one of your choices. Ask them a question before you respond.</span>
+              </label>
+              <textarea id="s3-objection-notes" rows="2" placeholder="Question to resident: ... / My response: ..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Breaking News Surprise Cards + Final 1-Min Statement (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Surprise Cards Deck -->
+          <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-5 border-2 border-amber-300 shadow-sm space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-block bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-md mb-1">Breaking News</span>
+                <h3 class="font-editorial text-xl font-bold text-slate-900">React to breaking news</h3>
+                <p class="text-xs text-slate-700 mt-0.5">Take one surprise card. Decide whether to keep or change your plan.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="drawRandomSurpriseCard()" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center justify-center gap-2">
+                <span>🎲 Draw Random Surprise Card</span>
+              </button>
+              <button onclick="resetSurpriseCard()" id="reset-surprise-btn" class="hidden bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold px-3 py-2 rounded-xl">
+                Reset
+              </button>
+            </div>
+
+            <!-- Manual Card Picker Pills -->
+            <div class="flex items-center gap-1.5 text-xs">
+              <span class="text-slate-500 font-medium">Or pick card:</span>
+              <button onclick="applySurpriseCard('cut')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 hover:bg-amber-100 font-semibold text-amber-900">1. Budget cut</button>
+              <button onclick="applySurpriseCard('river')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 hover:bg-amber-100 font-semibold text-amber-900">2. New evidence</button>
+              <button onclick="applySurpriseCard('charity')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 hover:bg-amber-100 font-semibold text-amber-900">3. Outside funding</button>
+            </div>
+
+            <!-- Active Surprise Card Display -->
+            <div id="active-surprise-card" class="hidden bg-white rounded-xl p-4 border-2 border-red-400 shadow-sm space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span id="surprise-title" class="font-extrabold text-red-700 text-base"></span>
+                <span class="text-[11px] font-bold bg-red-100 text-red-800 px-2 py-0.5 rounded-full">Applied to Budget!</span>
+              </div>
+              <p id="surprise-desc" class="text-sm text-slate-800 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Final Task: One-Minute Statement -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Final Task</span>
+                <h3 class="font-editorial text-xl font-bold text-slate-900">One-minute statement</h3>
+              </div>
+              <!-- 60s Countdown Timer -->
+              <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                <span id="mayor-timer-display" class="font-mono font-bold text-base text-slate-900">01:00</span>
+                <button id="mayor-timer-btn" onclick="toggleMayorTimer()" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg transition">
+                  Start
+                </button>
+                <button onclick="resetMayorTimer()" class="text-slate-500 hover:text-slate-800 text-xs font-semibold px-1" title="Reset timer">↺</button>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Announce what you’ll fund, what you’ll postpone and why. Explain how the new information affected your decision. Use vocabulary from the worksheet where it helps you make your case.
+            </p>
+
+            <textarea id="s3-final-statement" rows="5" placeholder="Good evening, residents of Greenfield. This year, the council will fund... We have decided to postpone... because... When the breaking news arrived, we..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+
+            <div class="flex items-center justify-between pt-1">
+              <button onclick="insertAutoSummaryIntoStatement()" class="text-xs font-semibold text-purple-700 hover:text-purple-900 underline">
+                + Auto-fill selected &amp; postponed projects
+              </button>
+              <button onclick="openSummaryModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl shadow transition">
+                Finish &amp; View Summary →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER VOCABULARY DRAWER (Environment.pdf Simulator)              -->
+  <!-- ===================================================================== -->
+  <div id="vocab-drawer-backdrop" onclick="closeVocabDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden"></div>
+  <aside id="vocab-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="bg-slate-900 text-white p-5 flex items-center justify-between border-b-4 border-emerald-500">
+      <div>
+        <span class="text-xs uppercase tracking-wider text-emerald-400 font-bold">Reference Document</span>
+        <h3 class="font-editorial text-xl font-bold">Environment.pdf — Glossary</h3>
+      </div>
+      <button onclick="closeVocabDrawer()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold">✕</button>
+    </div>
+
+    <div class="p-5 overflow-y-auto flex-1 space-y-5">
+      <p class="text-xs text-slate-600 bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+        <strong>How to use:</strong> Click any phrase below to copy it or insert it directly into your active caption or statement.
+      </p>
+
+      <div class="space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Water &amp; Pollution (Photo A)</h4>
+        <div class="space-y-2" id="drawer-vocab-A"></div>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Traffic &amp; Transport (Photo B / Card A)</h4>
+        <div class="space-y-2" id="drawer-vocab-B"></div>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Woodland &amp; Waste (Photo C / Cards B &amp; C)</h4>
+        <div class="space-y-2" id="drawer-vocab-C"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- LESSON SUMMARY & EXPORT MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div id="summary-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between border-b-4 border-emerald-500">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Student Portfolio</span>
+          <h3 class="font-editorial text-2xl font-bold">Greenfield Lesson Summary</h3>
+        </div>
+        <button onclick="closeSummaryModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div id="summary-content" class="p-6 overflow-y-auto space-y-5 text-sm text-slate-800">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="closeSummaryModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100">
+          Back to Lesson
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="copySummaryToClipboard()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm px-4 py-2 rounded-xl transition flex items-center gap-1.5">
+            <span>📋 Copy All Answers</span>
+          </button>
+          <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-4 py-2 rounded-xl transition flex items-center gap-1.5">
+            <span>🖨️ Print / Save PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA & STATE MANAGEMENT
+    // =========================================================================
+    const PHOTO_DATA = {
+      A: {
+        title: "Photo A: A river with a warning sign. The water looks clear.",
+        eyewitness: "“The water looks completely clean, doesn't it? That’s why everyone is confused. The council put that 'No Swimming' sign up yesterday morning after factory runoff was detected upstream.”",
+        vocab: ["water contamination", "chemical runoff", "toxic discharge", "polluted waterway", "public health warning"]
+      },
+      B: {
+        title: "Photo B: A road with a long line of cars at 8 a.m. and almost no traffic at 10 a.m.",
+        eyewitness: "“Every weekday between 7:45 and 8:30 a.m., parents drive their kids to Greenfield High because the morning bus is unreliable. By 10 a.m., the road is totally empty.”",
+        vocab: ["rush-hour congestion", "commuter traffic", "vehicle emissions", "peak-hour bottleneck", "rely on fossil fuels"]
+      },
+      C: {
+        title: "Photo C: A field full of tree stumps beside a new road.",
+        eyewitness: "“A private housing developer cut down dozens of mature oak trees last month right next to the new bypass road—just before the council could protect the area.”",
+        vocab: ["deforestation", "habitat loss", "cleared woodland", "urban sprawl", "damage the local ecosystem"]
+      }
+    };
+
+    const GLOSSARY_ITEMS = {
+      A: [
+        { term: "water contamination", def: "The presence of harmful chemicals or bacteria in rivers or lakes." },
+        { term: "chemical runoff", def: "Polluted water flowing from farms or factories into nearby rivers." },
+        { term: "polluted waterway", def: "A river or stream damaged by waste or industrial substances." }
+      ],
+      B: [
+        { term: "rush-hour congestion", def: "Heavy traffic jams when people travel to school or work." },
+        { term: "produce emissions", def: "Release harmful gases such as carbon dioxide into the air." },
+        { term: "rely on fossil fuels", def: "Depend on petrol, diesel, coal, or gas for energy and transport." }
+      ],
+      C: [
+        { term: "deforestation", def: "The cutting down or clearing of trees over a large area." },
+        { term: "habitat loss", def: "Destruction of the natural home where wild animals and plants live." },
+        { term: "biodegradable packaging", def: "Containers that break down naturally without causing plastic pollution." }
+      ]
+    };
+
+    const NEWS_CARDS = {
+      A: {
+        id: "A",
+        title: "A. The school run",
+        facts: "Cars queue outside the school every morning. In one neighbourhood, the first bus arrives too late for school.",
+        phrases: ["produce emissions", "rely on fossil fuels", "make more use of public transport"]
+      },
+      B: {
+        id: "B",
+        title: "B. The missing woodland",
+        facts: "A developer has cleared part of a woodland. The remaining trees are on land the council is considering adding to the green belt.",
+        phrases: ["deforestation", "damage the local ecosystem", "protect the green belt"]
+      },
+      C: {
+        id: "C",
+        title: "C. The canteen’s packaging",
+        facts: "The school throws away 300 plastic food containers a week. The nearest recycling centre only accepts certain kinds of plastic.",
+        phrases: ["plastic pollution", "recycle waste", "biodegradable packaging"]
+      }
+    };
+
+    const COUNCIL_PROJECTS = [
+      { id: "bus", title: "Run an earlier school bus and add a second morning route", baseCost: 55 },
+      { id: "woodland", title: "Protect the remaining woodland from development", baseCost: 50 },
+      { id: "river", title: "Test the river regularly and help clean up contaminated areas", baseCost: 45 },
+      { id: "canteen", title: "Help school canteens switch to biodegradable packaging", baseCost: 25 },
+      { id: "conservation", title: "Fund a conservation programme for local endangered species", baseCost: 35 }
+    ];
+
+    const SURPRISE_CARDS = {
+      cut: {
+        id: "cut",
+        title: "Budget cut",
+        desc: "Your budget has dropped to 80 points."
+      },
+      river: {
+        id: "river",
+        title: "New evidence",
+        desc: "Continued testing shows that pollution is still entering the river. The river project now costs 60 points."
+      },
+      charity: {
+        id: "charity",
+        title: "Outside funding",
+        desc: "A wildlife charity offers to pay 20 points towards the conservation programme if the town helps fund it this year."
+      }
+    };
+
+    // App State
+    const state = {
+      currentStage: 1,
+      selectedPhoto: "A",
+      photoNotes: {
+        A: { hypothesis: "", q1: "", q2: "", draft: "", refined: "", clueRevealed: false },
+        B: { hypothesis: "", q1: "", q2: "", draft: "", refined: "", clueRevealed: false },
+        C: { hypothesis: "", q1: "", q2: "", draft: "", refined: "", clueRevealed: false }
+      },
+      selectedReports: ["A", "B"],
+      reportScripts: {
+        A: { p1: "", p2: "", p3: "", p4: "", audioUrl: null },
+        B: { p1: "", p2: "", p3: "", p4: "", audioUrl: null },
+        C: { p1: "", p2: "", p3: "", p4: "", audioUrl: null }
+      },
+      selectedProjects: new Set(["woodland", "canteen"]),
+      activeSurprise: null
+    };
+
+    // Audio & Timer trackers
+    const reportTimers = {};
+    const mediaRecorders = {};
+    let mayorTimerInterval = null;
+    let mayorSecondsLeft = 60;
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderGlossaryDrawer();
+      selectPhoto("A");
+      renderSelectedReports();
+      renderProjectsList();
+      recalculateBudget();
+    });
+
+    function showToast(message, icon = "✓") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-message").textContent = message;
+      document.getElementById("toast-icon").textContent = icon;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3200);
+    }
+
+    // =========================================================================
+    // NAVIGATION BETWEEN 3 STAGES
+    // =========================================================================
+    function switchStage(stageNum) {
+      state.currentStage = stageNum;
+      [1, 2, 3].forEach(num => {
+        const section = document.getElementById(`stage-${num}`);
+        const btn = document.getElementById(`tab-btn-${num}`);
+        if (num === stageNum) {
+          section.classList.remove("hidden");
+          btn.classList.add("bg-emerald-600", "text-white", "shadow");
+          btn.classList.remove("text-slate-300", "hover:bg-slate-700/60");
+        } else {
+          section.classList.add("hidden");
+          btn.classList.remove("bg-emerald-600", "text-white", "shadow");
+          btn.classList.add("text-slate-300", "hover:bg-slate-700/60");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // STAGE 1 LOGIC
+    // =========================================================================
+    function selectPhoto(photoId) {
+      state.selectedPhoto = photoId;
+
+      // Update card borders
+      ["A", "B", "C"].forEach(id => {
+        const card = document.getElementById(`photo-card-${id}`);
+        const badge = card.querySelector(".photo-selected-badge");
+        if (id === photoId) {
+          card.classList.remove("border-slate-200");
+          card.classList.add("border-emerald-600", "ring-4", "ring-emerald-500/15");
+          badge.classList.remove("hidden");
+        } else {
+          card.classList.add("border-slate-200");
+          card.classList.remove("border-emerald-600", "ring-4", "ring-emerald-500/15");
+          badge.classList.add("hidden");
+        }
+      });
+
+      // Populate fields from saved state
+      const info = PHOTO_DATA[photoId];
+      const saved = state.photoNotes[photoId];
+
+      document.getElementById("active-photo-title").textContent = info.title;
+      document.getElementById("s1-hypothesis").value = saved.hypothesis;
+      document.getElementById("s1-q1").value = saved.q1;
+      document.getElementById("s1-q2").value = saved.q2;
+      document.getElementById("s1-draft-caption").value = saved.draft;
+      document.getElementById("s1-refined-caption").value = saved.refined;
+
+      // Eyewitness box
+      const clueBox = document.getElementById("eyewitness-clue-box");
+      document.getElementById("eyewitness-clue-text").textContent = info.eyewitness;
+      if (saved.clueRevealed) {
+        clueBox.classList.remove("hidden");
+      } else {
+        clueBox.classList.add("hidden");
+      }
+
+      // Vocab chips
+      const chipsContainer = document.getElementById("photo-vocab-chips");
+      chipsContainer.innerHTML = info.vocab.map(phrase => `
+        <button type="button" onclick="insertPhotoVocab('${phrase}')" class="text-xs bg-white hover:bg-emerald-600 hover:text-white text-emerald-900 border border-emerald-300 font-semibold px-2.5 py-1 rounded-lg transition shadow-2xs">
+          + ${phrase}
+        </button>
+      `).join("");
+    }
+
+    function saveStage1Data() {
+      const id = state.selectedPhoto;
+      state.photoNotes[id].hypothesis = document.getElementById("s1-hypothesis").value;
+      state.photoNotes[id].q1 = document.getElementById("s1-q1").value;
+      state.photoNotes[id].q2 = document.getElementById("s1-q2").value;
+      state.photoNotes[id].draft = document.getElementById("s1-draft-caption").value;
+      state.photoNotes[id].refined = document.getElementById("s1-refined-caption").value;
+
+      if (state.photoNotes[id].refined.trim().length > 5) {
+        document.getElementById("badge-stage-1").classList.replace("bg-white/40", "bg-emerald-300");
+      }
+    }
+
+    function revealEyewitnessClue() {
+      const id = state.selectedPhoto;
+      state.photoNotes[id].clueRevealed = true;
+      document.getElementById("eyewitness-clue-box").classList.remove("hidden");
+    }
+
+    function insertPhotoVocab(phrase) {
+      const refinedInput = document.getElementById("s1-refined-caption");
+      const draftInput = document.getElementById("s1-draft-caption");
+      if (!refinedInput.value.trim() && draftInput.value.trim()) {
+        refinedInput.value = `${draftInput.value.trim()} (${phrase})`;
+      } else {
+        const sep = refinedInput.value.trim() ? " " : "";
+        refinedInput.value = refinedInput.value.trim() + sep + phrase;
+      }
+      refinedInput.focus();
+      saveStage1Data();
+      showToast(`Inserted "${phrase}" into refined caption`);
+    }
+
+    // =========================================================================
+    // VOCABULARY DRAWER (Environment.pdf)
+    // =========================================================================
+    function renderGlossaryDrawer() {
+      ["A", "B", "C"].forEach(cat => {
+        const container = document.getElementById(`drawer-vocab-${cat}`);
+        container.innerHTML = GLOSSARY_ITEMS[cat].map(item => `
+          <div onclick="copyPhrase('${item.term}')" class="cursor-pointer p-3 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition group">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-slate-900 group-hover:text-emerald-800">${item.term}</span>
+              <span class="text-[11px] font-semibold text-emerald-700 opacity-0 group-hover:opacity-100 transition">Click to copy</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">${item.def}</p>
+          </div>
+        `).join("");
+      });
+    }
+
+    function openVocabDrawer() {
+      document.getElementById("vocab-drawer-backdrop").classList.remove("hidden");
+      document.getElementById("vocab-drawer").classList.remove("translate-x-full");
+    }
+
+    function closeVocabDrawer() {
+      document.getElementById("vocab-drawer-backdrop").classList.add("hidden");
+      document.getElementById("vocab-drawer").classList.add("translate-x-full");
+    }
+
+    function copyPhrase(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast(`Copied "${text}" to clipboard`);
+    }
+
+    // =========================================================================
+    // STAGE 2 LOGIC: PICK 2 REPORTS, SCRIPT BUILDER & 30-SEC RECORDER
+    // =========================================================================
+    function toggleNewsReport(reportId) {
+      const idx = state.selectedReports.indexOf(reportId);
+      if (idx > -1) {
+        if (state.selectedReports.length === 1) {
+          showToast("Please keep at least 1 report selected.", "⚠️");
+          return;
+        }
+        state.selectedReports.splice(idx, 1);
+      } else {
+        if (state.selectedReports.length >= 2) {
+          // Replace oldest selection so user always has max 2
+          state.selectedReports.shift();
+        }
+        state.selectedReports.push(reportId);
+      }
+
+      // Update card selection visuals
+      ["A", "B", "C"].forEach(id => {
+        const card = document.getElementById(`news-select-${id}`);
+        const check = document.getElementById(`news-check-${id}`);
+        if (state.selectedReports.includes(id)) {
+          card.classList.remove("border-slate-200");
+          card.classList.add("border-blue-600", "ring-4", "ring-blue-500/10");
+          check.classList.remove("border-2", "border-slate-300", "text-transparent");
+          check.classList.add("bg-blue-600", "text-white");
+        } else {
+          card.classList.add("border-slate-200");
+          card.classList.remove("border-blue-600", "ring-4", "ring-blue-500/10");
+          check.classList.add("border-2", "border-slate-300", "text-transparent");
+          check.classList.remove("bg-blue-600", "text-white");
+        }
+      });
+
+      document.getElementById("selected-reports-count").textContent = `${state.selectedReports.length} / 2`;
+      renderSelectedReports();
+    }
+
+    function renderSelectedReports() {
+      const container = document.getElementById("active-reports-container");
+      container.innerHTML = state.selectedReports.map(id => {
+        const card = NEWS_CARDS[id];
+        const saved = state.reportScripts[id];
+        return `
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700">News Update Script</span>
+                  <h3 class="font-bold text-lg text-slate-900">${card.title}</h3>
+                </div>
+                <span id="phrase-counter-${id}" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                  0 / 2 phrases used
+                </span>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
+                <strong>Facts:</strong> ${card.facts}
+              </div>
+
+              <!-- Clickable Language Box Chips -->
+              <div>
+                <div class="text-xs font-semibold text-slate-600 mb-1.5">Language box (click to insert into your script):</div>
+                <div class="flex flex-wrap gap-1.5" id="lang-chips-${id}">
+                  ${card.phrases.map(phrase => `
+                    <button type="button" onclick="insertReportPhrase('${id}', '${phrase}')" class="text-xs bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-900 border border-blue-200 font-semibold px-2.5 py-1 rounded-lg transition">
+                      + ${phrase}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Build Your Report Guided Prompts -->
+              <div class="space-y-2.5 pt-1">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Build your report</div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">1. Every day / Last week, …</label>
+                  <input id="rep-${id}-p1" oninput="updateReportScript('${id}')" value="${escapeHtml(saved.p1)}" type="text" placeholder="Every day / Last week, ..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">2. This is a problem because …</label>
+                  <input id="rep-${id}-p2" oninput="updateReportScript('${id}')" value="${escapeHtml(saved.p2)}" type="text" placeholder="This is a problem because..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">3. One practical step would be to …</label>
+                  <input id="rep-${id}-p3" oninput="updateReportScript('${id}')" value="${escapeHtml(saved.p3)}" type="text" placeholder="One practical step would be to..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">4. This could help by …</label>
+                  <input id="rep-${id}-p4" oninput="updateReportScript('${id}')" value="${escapeHtml(saved.p4)}" type="text" placeholder="This could help by..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 30-Second News Recorder & Timer -->
+            <div class="bg-slate-900 text-white rounded-xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span id="rec-dot-${id}" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-300">30-Second Broadcast</span>
+                </div>
+                <span id="rep-timer-${id}" class="font-mono font-bold text-base text-emerald-400">00:30</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="rec-btn-${id}" onclick="toggleNewsRecording('${id}')" class="flex-1 bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center justify-center gap-1.5">
+                  <span>● Record 30s Update</span>
+                </button>
+                <button onclick="resetNewsTimer('${id}')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold px-3 py-2 rounded-lg">
+                  Reset
+                </button>
+              </div>
+
+              <div id="audio-playback-${id}" class="${saved.audioUrl ? '' : 'hidden'} pt-1">
+                <audio controls src="${saved.audioUrl || ''}" class="w-full h-8 rounded"></audio>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      state.selectedReports.forEach(id => checkUsedPhrases(id));
+    }
+
+    function insertReportPhrase(id, phrase) {
+      // Insert into the most relevant empty or active line (p2 or p3)
+      const p2 = document.getElementById(`rep-${id}-p2`);
+      const p3 = document.getElementById(`rep-${id}-p3`);
+      const target = !p2.value.trim() ? p2 : (!p3.value.trim() ? p3 : p2);
+      const sep = target.value.trim() ? " " : "";
+      target.value = target.value.trim() + sep + phrase;
+      target.focus();
+      updateReportScript(id);
+      showToast(`Added "${phrase}" to Report ${id}`);
+    }
+
+    function updateReportScript(id) {
+      state.reportScripts[id].p1 = document.getElementById(`rep-${id}-p1`).value;
+      state.reportScripts[id].p2 = document.getElementById(`rep-${id}-p2`).value;
+      state.reportScripts[id].p3 = document.getElementById(`rep-${id}-p3`).value;
+      state.reportScripts[id].p4 = document.getElementById(`rep-${id}-p4`).value;
+      checkUsedPhrases(id);
+    }
+
+    function checkUsedPhrases(id) {
+      const s = state.reportScripts[id];
+      const fullText = `${s.p1} ${s.p2} ${s.p3} ${s.p4}`.toLowerCase();
+      const phrases = NEWS_CARDS[id].phrases;
+      let count = 0;
+      phrases.forEach(p => {
+        if (fullText.includes(p.toLowerCase())) count++;
+      });
+
+      const badge = document.getElementById(`phrase-counter-${id}`);
+      if (!badge) return;
+      badge.textContent = `${count} / 2 phrases used`;
+      if (count >= 2) {
+        badge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900";
+        document.getElementById("badge-stage-2").classList.replace("bg-slate-600", "bg-emerald-300");
+      } else {
+        badge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900";
+      }
+    }
+
+    async function toggleNewsRecording(id) {
+      const btn = document.getElementById(`rec-btn-${id}`);
+      const dot = document.getElementById(`rec-dot-${id}`);
+
+      // If currently running, stop
+      if (reportTimers[id]) {
+        stopNewsRecording(id);
+        return;
+      }
+
+      // Start 30-second countdown
+      let seconds = 30;
+      document.getElementById(`rep-timer-${id}`).textContent = "00:30";
+      btn.innerHTML = "<span>■ Stop Recording</span>";
+      btn.classList.replace("bg-red-600", "bg-amber-600");
+      dot.classList.remove("bg-slate-500");
+      dot.classList.add("bg-red-500", "animate-pulse-ring");
+
+      // Attempt MediaRecorder for real voice playback
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const recorder = new MediaRecorder(stream);
+          const chunks = [];
+          recorder.ondataavailable = e => chunks.push(e.data);
+          recorder.onstop = () => {
+            const blob = new Blob(chunks, { type: "audio/webm" });
+            const url = URL.createObjectURL(blob);
+            state.reportScripts[id].audioUrl = url;
+            const playbackDiv = document.getElementById(`audio-playback-${id}`);
+            if (playbackDiv) {
+              playbackDiv.classList.remove("hidden");
+              playbackDiv.querySelector("audio").src = url;
+            }
+            stream.getTracks().forEach(t => t.stop());
+          };
+          recorder.start();
+          mediaRecorders[id] = recorder;
+        }
+      } catch (err) {
+        // Graceful fallback: timer still runs for live speaking practice
+        showToast("Microphone unavailable — running 30s speaking timer!", "⏱️");
+      }
+
+      reportTimers[id] = setInterval(() => {
+        seconds--;
+        const formatted = seconds < 10 ? `00:0${seconds}` : `00:${seconds}`;
+        const timerEl = document.getElementById(`rep-timer-${id}`);
+        if (timerEl) timerEl.textContent = formatted;
+        if (seconds <= 0) {
+          stopNewsRecording(id);
+          showToast(`Time's up! 30-second update for Report ${id} complete.`, "🎙️");
+        }
+      }, 1000);
+    }
+
+    function stopNewsRecording(id) {
+      if (reportTimers[id]) {
+        clearInterval(reportTimers[id]);
+        delete reportTimers[id];
+      }
+      if (mediaRecorders[id] && mediaRecorders[id].state !== "inactive") {
+        mediaRecorders[id].stop();
+        delete mediaRecorders[id];
+      }
+      const btn = document.getElementById(`rec-btn-${id}`);
+      const dot = document.getElementById(`rec-dot-${id}`);
+      if (btn) {
+        btn.innerHTML = "<span>● Record 30s Update</span>";
+        btn.classList.replace("bg-amber-600", "bg-red-600");
+      }
+      if (dot) {
+        dot.classList.add("bg-slate-500");
+        dot.classList.remove("bg-red-500", "animate-pulse-ring");
+      }
+    }
+
+    function resetNewsTimer(id) {
+      stopNewsRecording(id);
+      const timerEl = document.getElementById(`rep-timer-${id}`);
+      if (timerEl) timerEl.textContent = "00:30";
+    }
+
+    // =========================================================================
+    // STAGE 3 LOGIC: MAYOR BUDGET, SURPRISE CARDS & 60s TIMER
+    // =========================================================================
+    function getEffectiveProjectCost(project) {
+      if (project.id === "river" && state.activeSurprise === "river") {
+        return 60;
+      }
+      if (project.id === "conservation" && state.activeSurprise === "charity") {
+        return 15; // 35 - 20 charity co-funding
+      }
+      return project.baseCost;
+    }
+
+    function getMaxBudget() {
+      return state.activeSurprise === "cut" ? 80 : 100;
+    }
+
+    function renderProjectsList() {
+      const container = document.getElementById("projects-list");
+      container.innerHTML = COUNCIL_PROJECTS.map(proj => {
+        const isChecked = state.selectedProjects.has(proj.id);
+        const currentCost = getEffectiveProjectCost(proj);
+        const costChanged = currentCost !== proj.baseCost;
+
+        let badgeHtml = "";
+        if (proj.id === "river" && state.activeSurprise === "river") {
+          badgeHtml = `<span class="text-[11px] font-bold bg-red-100 text-red-800 px-2 py-0.5 rounded-md ml-2">Was 45 pts → Now 60 pts</span>`;
+        } else if (proj.id === "conservation" && state.activeSurprise === "charity") {
+          badgeHtml = `<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md ml-2">Charity pays 20 pts! (35 → 15 pts)</span>`;
+        }
+
+        return `
+          <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition ${isChecked ? 'border-purple-600 bg-purple-50/40' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleProject('${proj.id}')" class="w-5 h-5 rounded text-purple-600 focus:ring-purple-500" />
+              <div>
+                <span class="text-sm font-semibold text-slate-900">${proj.title}</span>
+                ${badgeHtml}
+              </div>
+            </div>
+            <div class="shrink-0 text-right">
+              <span class="inline-block font-extrabold text-sm px-3 py-1 rounded-lg ${costChanged ? 'bg-amber-200 text-amber-950' : 'bg-slate-100 text-slate-800'}">
+                ${currentCost} pts
+              </span>
+            </div>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function toggleProject(projectId) {
+      if (state.selectedProjects.has(projectId)) {
+        state.selectedProjects.delete(projectId);
+      } else {
+        state.selectedProjects.add(projectId);
+      }
+      renderProjectsList();
+      recalculateBudget();
+    }
+
+    function recalculateBudget() {
+      const maxBudget = getMaxBudget();
+      let spent = 0;
+
+      COUNCIL_PROJECTS.forEach(proj => {
+        if (state.selectedProjects.has(proj.id)) {
+          spent += getEffectiveProjectCost(proj);
+        }
+      });
+
+      const customCheck = document.getElementById("custom-project-check").checked;
+      const customCost = Math.max(0, parseInt(document.getElementById("custom-project-cost").value, 10) || 0);
+      if (customCheck) {
+        spent += customCost;
+      }
+
+      const remaining = maxBudget - spent;
+      const pct = Math.min(100, Math.round((spent / maxBudget) * 100));
+
+      document.getElementById("budget-spent-display").textContent = spent;
+      document.getElementById("budget-max-display").textContent = maxBudget;
+
+      const remPill = document.getElementById("budget-remaining-pill");
+      const fill = document.getElementById("budget-progress-fill");
+      const warn = document.getElementById("budget-warning-banner");
+
+      fill.style.width = `${pct}%`;
+
+      if (remaining < 0) {
+        remPill.textContent = `${Math.abs(remaining)} points OVER budget`;
+        remPill.className = "px-4 py-2 rounded-xl bg-red-500/20 border border-red-400 text-red-200 text-sm font-bold";
+        fill.className = "h-full bg-red-500 rounded-full transition-all duration-300";
+        warn.classList.remove("hidden");
+      } else {
+        remPill.textContent = `${remaining} points remaining`;
+        remPill.className = "px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm font-bold";
+        fill.className = "h-full bg-emerald-500 rounded-full transition-all duration-300";
+        warn.classList.add("hidden");
+        if (spent > 0) {
+          document.getElementById("badge-stage-3").classList.replace("bg-slate-600", "bg-emerald-300");
+        }
+      }
+    }
+
+    function drawRandomSurpriseCard() {
+      const keys = Object.keys(SURPRISE_CARDS);
+      const otherKeys = keys.filter(k => k !== state.activeSurprise);
+      const chosen = otherKeys[Math.floor(Math.random() * otherKeys.length)];
+      applySurpriseCard(chosen);
+    }
+
+    function applySurpriseCard(cardKey) {
+      state.activeSurprise = cardKey;
+      const card = SURPRISE_CARDS[cardKey];
+
+      document.getElementById("surprise-title").textContent = `⚡ ${card.title}`;
+      document.getElementById("surprise-desc").textContent = card.desc;
+      document.getElementById("active-surprise-card").classList.remove("hidden");
+      document.getElementById("reset-surprise-btn").classList.remove("hidden");
+
+      renderProjectsList();
+      recalculateBudget();
+      showToast(`Breaking News: ${card.title}! Budget updated.`, "⚡");
+    }
+
+    function resetSurpriseCard() {
+      state.activeSurprise = null;
+      document.getElementById("active-surprise-card").classList.add("hidden");
+      document.getElementById("reset-surprise-btn").classList.add("hidden");
+      renderProjectsList();
+      recalculateBudget();
+      showToast("Budget restored to original 100-point rules.");
+    }
+
+    function insertAutoSummaryIntoStatement() {
+      const funded = COUNCIL_PROJECTS.filter(p => state.selectedProjects.has(p.id)).map(p => p.title.toLowerCase());
+      const postponed = COUNCIL_PROJECTS.filter(p => !state.selectedProjects.has(p.id)).map(p => p.title.toLowerCase());
+
+      if (document.getElementById("custom-project-check").checked) {
+        const customName = document.getElementById("custom-project-name").value.trim();
+        if (customName) funded.push(customName.toLowerCase());
+      }
+
+      const surpriseNote = state.activeSurprise
+        ? `Following the breaking news (${SURPRISE_CARDS[state.activeSurprise].title.toLowerCase()}), we adjusted our priorities so Greenfield stays within budget.`
+        : "";
+
+      const template = `As Mayor of Greenfield, I am announcing that this year we will fund: ${funded.length ? funded.join("; ") : "[no projects selected yet]"}. Unfortunately, we must postpone: ${postponed.length ? postponed.join("; ") : "none of the listed projects"}. ${surpriseNote} This plan is urgent because it protects our local ecosystem and reduces pollution for residents.`;
+
+      document.getElementById("s3-final-statement").value = template;
+      showToast("Draft statement generated from your budget choices!");
+    }
+
+    // 60-Second Mayor Speech Timer
+    function toggleMayorTimer() {
+      const btn = document.getElementById("mayor-timer-btn");
+      if (mayorTimerInterval) {
+        clearInterval(mayorTimerInterval);
+        mayorTimerInterval = null;
+        btn.textContent = "Resume";
+        return;
+      }
+
+      btn.textContent = "Pause";
+      mayorTimerInterval = setInterval(() => {
+        mayorSecondsLeft--;
+        const mins = Math.floor(mayorSecondsLeft / 60);
+        const secs = mayorSecondsLeft % 60;
+        document.getElementById("mayor-timer-display").textContent = `0${mins}:${secs < 10 ? "0" + secs : secs}`;
+        if (mayorSecondsLeft <= 0) {
+          clearInterval(mayorTimerInterval);
+          mayorTimerInterval = null;
+          btn.textContent = "Done";
+          showToast("1 minute is up! Great statement, Mayor.", "🏛️");
+        }
+      }, 1000);
+    }
+
+    function resetMayorTimer() {
+      clearInterval(mayorTimerInterval);
+      mayorTimerInterval = null;
+      mayorSecondsLeft = 60;
+      document.getElementById("mayor-timer-display").textContent = "01:00";
+      document.getElementById("mayor-timer-btn").textContent = "Start";
+    }
+
+    // =========================================================================
+    // SUMMARY MODAL & EXPORT
+    // =========================================================================
+    function openSummaryModal() {
+      const pId = state.selectedPhoto;
+      const pNote = state.photoNotes[pId];
+
+      const fundedList = COUNCIL_PROJECTS
+        .filter(p => state.selectedProjects.has(p.id))
+        .map(p => `${p.title} (${getEffectiveProjectCost(p)} pts)`);
+
+      if (document.getElementById("custom-project-check").checked) {
+        const cName = document.getElementById("custom-project-name").value.trim() || "Custom Council Project";
+        const cCost = document.getElementById("custom-project-cost").value || 0;
+        fundedList.push(`${cName} (${cCost} pts)`);
+      }
+
+      const reportsHtml = state.selectedReports.map(rId => {
+        const s = state.reportScripts[rId];
+        return `
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
+            <div class="font-bold text-slate-900">${NEWS_CARDS[rId].title}</div>
+            <p class="text-slate-700">${escapeHtml(s.p1 || "—")} ${escapeHtml(s.p2 || "")} ${escapeHtml(s.p3 || "")} ${escapeHtml(s.p4 || "")}</p>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("summary-content").innerHTML = `
+        <div class="space-y-2 border-b border-slate-200 pb-4">
+          <h4 class="font-bold text-base text-emerald-800">1. Lead-in · Photo ${pId} Investigation</h4>
+          <p><strong>What happened:</strong> ${escapeHtml(pNote.hypothesis || "Not answered yet")}</p>
+          <p><strong>Eyewitness Q1:</strong> ${escapeHtml(pNote.q1 || "—")}</p>
+          <p><strong>Eyewitness Q2:</strong> ${escapeHtml(pNote.q2 || "—")}</p>
+          <p><strong>One-sentence caption:</strong> ${escapeHtml(pNote.draft || "—")}</p>
+          <p><strong>Refined caption (with Environment.pdf):</strong> <span class="font-semibold text-slate-900">${escapeHtml(pNote.refined || "—")}</span></p>
+        </div>
+
+        <div class="space-y-2 border-b border-slate-200 pb-4">
+          <h4 class="font-bold text-base text-blue-800">2. Semi-controlled · 30-Second News Scripts</h4>
+          <div class="space-y-2">${reportsHtml}</div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-bold text-base text-purple-800">3. Freer · Mayor’s Budget &amp; One-Minute Statement</h4>
+          <p><strong>Breaking News Card:</strong> ${state.activeSurprise ? SURPRISE_CARDS[state.activeSurprise].title + " — " + SURPRISE_CARDS[state.activeSurprise].desc : "None drawn yet"}</p>
+          <p><strong>Funded Projects (Limit: ${getMaxBudget()} pts):</strong> ${fundedList.length ? fundedList.join(", ") : "None selected"}</p>
+          <p><strong>Council Plan Notes:</strong> ${escapeHtml(document.getElementById("s3-plan-notes").value || "—")}</p>
+          <p><strong>Response to Resident Objection:</strong> ${escapeHtml(document.getElementById("s3-objection-notes").value || "—")}</p>
+          <div class="bg-purple-50 border border-purple-200 p-3.5 rounded-xl mt-2">
+            <div class="font-bold text-purple-950 mb-1">Final One-Minute Statement:</div>
+            <p class="text-slate-800 whitespace-pre-line">${escapeHtml(document.getElementById("s3-final-statement").value || "Not written yet")}</p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("summary-modal").classList.remove("hidden");
+    }
+
+    function closeSummaryModal() {
+      document.getElementById("summary-modal").classList.add("hidden");
+    }
+
+    function copySummaryToClipboard() {
+      const text = document.getElementById("summary-content").innerText;
+      const temp = document.createElement("textarea");
+      temp.value = "WHAT HAPPENED IN GREENFIELD? — LESSON SUMMARY\n\n" + text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("Full lesson summary copied to clipboard!");
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
